@@ -23,14 +23,8 @@ export default async function DashboardPage() {
     redirect("/auth/login?next=/dashboard");
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name")
-    .eq("id", user.id)
-    .maybeSingle();
-
   const metadataName = typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "";
-  const fullName = profile?.full_name || metadataName || user.email || "Customer";
+  const fullName = metadataName || user.email || "Customer";
 
   return <CustomerDashboard fullName={fullName} email={user.email ?? ""} />;
 }
